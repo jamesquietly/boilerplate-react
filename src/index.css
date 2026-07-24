@@ -1,0 +1,68 @@
+/*
+ * Only three things live here: the drafting-grid ground, the page-load
+ * keyframes, and the reduced-motion escape hatch. Everything else is styled
+ * through the MUI theme so there are no competing selectors to untangle.
+ */
+
+body {
+  margin: 0;
+}
+
+/*
+ * Viewport units, not percentages: a percentage min-height resolves against the
+ * parent's *height*, which is auto here, so it would collapse. dvh also keeps
+ * the ground correct under mobile browser chrome. Flex column so the page
+ * content can stretch to fill without needing its own 100% chain.
+ */
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  /* Vignette first (painted on top) so the grid stays quiet behind the sheet. */
+  background-color: #0b1214;
+  background-image:
+    radial-gradient(
+      ellipse 900px 700px at 50% 45%,
+      rgba(11, 18, 20, 0.94) 0%,
+      rgba(11, 18, 20, 0.55) 45%,
+      rgba(11, 18, 20, 0) 78%
+    ),
+    linear-gradient(rgba(138, 155, 158, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138, 155, 158, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(138, 155, 158, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138, 155, 158, 0.08) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    24px 24px,
+    24px 24px,
+    120px 120px,
+    120px 120px;
+  background-position: center;
+}
+
+@keyframes sheet-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
